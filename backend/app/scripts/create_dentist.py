@@ -2,9 +2,9 @@ from getpass import getpass
 
 from sqlalchemy import select
 
+from app.core.security import hash_password
 from app.database import SessionLocal
 from app.models import DentistProfile, User, UserRole
-from app.security import hash_password
 
 
 def main() -> None:

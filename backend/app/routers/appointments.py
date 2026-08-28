@@ -5,7 +5,12 @@ from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import or_, select
 
 from app.config import settings
-from app.dependencies import CurrentDentist, CurrentPatient, CurrentUser, DatabaseSession
+from app.core.dependencies import (
+    CurrentDentist,
+    CurrentPatient,
+    CurrentUser,
+    DatabaseSession,
+)
 from app.models import Appointment, AppointmentStatus, DentistAvailability, User, UserRole
 from app.schemas import AppointmentCreate, AppointmentResponse, DentistNoteUpdate
 

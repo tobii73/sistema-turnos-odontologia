@@ -5,15 +5,15 @@ from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
-from app.dependencies import DatabaseSession
-from app.models import User, UserRole
-from app.schemas import TokenResponse, UserCreate, UserResponse
-from app.security import (
+from app.core.dependencies import DatabaseSession
+from app.core.security import (
     DUMMY_PASSWORD_HASH,
     create_access_token,
     hash_password,
     verify_password,
 )
+from app.models import User, UserRole
+from app.schemas import TokenResponse, UserCreate, UserResponse
 
 
 router = APIRouter(prefix="/auth", tags=["authentication"])

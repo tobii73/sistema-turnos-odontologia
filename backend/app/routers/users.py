@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.dependencies import CurrentUser
+from app.core.dependencies import CurrentUser
 from app.schemas import UserResponse
 
 

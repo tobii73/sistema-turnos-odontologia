@@ -6,7 +6,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.dependencies import CurrentDentist
+from app.core.dependencies import CurrentDentist
 from app.models import DentistAvailability, DentistProfile, User, UserRole
 from app.schemas import (
     DentistAvailabilityCreate,
