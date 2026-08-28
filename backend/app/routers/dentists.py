@@ -2,15 +2,83 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.dependencies import CurrentDentist
 from app.models import DentistAvailability, DentistProfile, User, UserRole
-from app.schemas import DentistAvailabilityResponse, DentistPublicResponse
+from app.schemas import (
+    DentistAvailabilityCreate,
+    DentistAvailabilityResponse,
+    DentistPublicResponse,
+)
 
 
 router = APIRouter(prefix="/dentists", tags=["dentists"])
 DatabaseSession = Annotated[Session, Depends(get_db)]
+
+
+@router.post(
+    "/me/availability",
+    response_model=DentistAvailabilityResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def create_my_availability(
+    payload: DentistAvailabilityCreate,
+    current_dentist: CurrentDentist,
+    db: DatabaseSession,
+):
+    overlap = db.scalar(
+        select(DentistAvailability.id).where(
+            DentistAvailability.dentist_id == current_dentist.id,
+            DentistAvailability.day_of_week == payload.day_of_week,
+            DentistAvailability.start_time < payload.end_time,
+            DentistAvailability.end_time > payload.start_time,
+        )
+    )
+    if overlap is not None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="El bloque se superpone con otra disponibilidad",
+        )
+
+    availability = DentistAvailability(
+        dentist_id=current_dentist.id,
+        day_of_week=payload.day_of_week,
+        start_time=payload.start_time,
+        end_time=payload.end_time,
+    )
+    db.add(availability)
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="La disponibilidad ya existe",
+        )
+    db.refresh(availability)
+    return availability
+
+
+@router.delete("/me/availability/{availability_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_my_availability(
+    availability_id: int,
+    current_dentist: CurrentDentist,
+    db: DatabaseSession,
+):
+    availability = db.get(DentistAvailability, availability_id)
+    if availability is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Disponibilidad no encontrada",
+        )
+    if availability.dentist_id != current_dentist.id:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Sin permiso")
+
+    db.delete(availability)
+    db.commit()
 
 
 @router.get("", response_model=list[DentistPublicResponse])

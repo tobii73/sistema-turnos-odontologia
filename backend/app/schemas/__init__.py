@@ -3,6 +3,7 @@ from app.schemas.appointment import (
     AppointmentResponse,
     DentistNoteUpdate,
 )
+from app.schemas.auth import TokenResponse
 from app.schemas.dentist_availability import (
     DentistAvailabilityCreate,
     DentistAvailabilityResponse,
@@ -25,6 +26,7 @@ __all__ = [
     "DentistProfileResponse",
     "DentistProfileUpdate",
     "DentistPublicResponse",
+    "TokenResponse",
     "UserCreate",
     "UserResponse",
 ]

@@ -1,6 +1,12 @@
 from fastapi import APIRouter
 
+from app.dependencies import CurrentUser
+from app.schemas import UserResponse
+
 
 router = APIRouter(prefix="/users", tags=["users"])
 
-# El registro se agregará junto con hashing de contraseñas y autenticación.
+
+@router.get("/me", response_model=UserResponse)
+def get_my_user(current_user: CurrentUser):
+    return current_user

@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.models.appointment import AppointmentStatus
 
@@ -11,6 +11,13 @@ class AppointmentBase(BaseModel):
         min_length=3,
         max_length=500,
     )
+
+    @field_validator("starts_at")
+    @classmethod
+    def validate_timezone(cls, value: datetime) -> datetime:
+        if value.tzinfo is None or value.utcoffset() is None:
+            raise ValueError("starts_at debe incluir zona horaria")
+        return value
 
 
 class AppointmentCreate(AppointmentBase):
