@@ -23,11 +23,37 @@ from app.schemas import (
     DentistAvailabilityCreate,
     DentistAvailabilityResponse,
     DentistPublicResponse,
+    DentistProfileResponse,
+    DentistProfileUpdate,
 )
 
 
 router = APIRouter(prefix="/dentists", tags=["dentists"])
 DatabaseSession = Annotated[Session, Depends(get_db)]
+
+
+@router.get("/me/profile", response_model=DentistProfileResponse)
+def get_my_profile(current_dentist: CurrentDentist):
+    if current_dentist.dentist_profile is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Perfil no encontrado")
+    return current_dentist.dentist_profile
+
+
+@router.patch("/me/profile", response_model=DentistProfileResponse)
+def update_my_profile(
+    payload: DentistProfileUpdate,
+    current_dentist: CurrentDentist,
+    db: DatabaseSession,
+):
+    profile = current_dentist.dentist_profile
+    if profile is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Perfil no encontrado")
+    changes = payload.model_dump(exclude_unset=True)
+    for field, value in changes.items():
+        setattr(profile, field, value.strip() if isinstance(value, str) else value)
+    db.commit()
+    db.refresh(profile)
+    return profile
 
 
 def next_half_hour(value: datetime) -> datetime:

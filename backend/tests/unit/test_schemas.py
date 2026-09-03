@@ -5,6 +5,7 @@ from pydantic import ValidationError
 
 from app.schemas import (
     AppointmentCreate,
+    AppointmentReschedule,
     DentistAvailabilityCreate,
     DentistNoteUpdate,
     DentistProfileCreate,
@@ -39,6 +40,19 @@ def test_appointment_requires_a_timezone():
             starts_at=datetime(2030, 1, 1, 10, 0),
             reason="Control general",
         )
+
+
+def test_reschedule_accepts_an_aligned_timezone_aware_slot():
+    payload = AppointmentReschedule(
+        starts_at=datetime(2030, 1, 1, 10, 30, tzinfo=timezone.utc),
+    )
+
+    assert payload.starts_at.minute == 30
+
+
+def test_reschedule_rejects_a_slot_without_timezone():
+    with pytest.raises(ValidationError):
+        AppointmentReschedule(starts_at=datetime(2030, 1, 1, 10, 30))
 
 
 def test_availability_rejects_an_invalid_range():

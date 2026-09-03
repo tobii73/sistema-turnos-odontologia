@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="220" viewBox="0 0 520 220" role="img" aria-labelledby="title description">
+  <title id="title">Sonrisas</title>
+  <desc id="description">Logotipo Sonrisas blanco con una curva en forma de sonrisa sobre fondo verde aguamarina.</desc>
+  <rect width="520" height="220" rx="32" fill="#087F73"/>
+  <text
+    x="260"
+    y="112"
+    fill="#FFFFFF"
+    font-family="Inter, Segoe UI, Arial, sans-serif"
+    font-size="72"
+    font-weight="800"
+    letter-spacing="-2"
+    text-anchor="middle"
+  >Sonrisas</text>
+  <path
+    d="M150 142 C210 188 310 188 370 142"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="11"
+    stroke-linecap="round"
+  />
+</svg>

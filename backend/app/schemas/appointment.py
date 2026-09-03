@@ -35,6 +35,19 @@ class AppointmentCreate(AppointmentBase):
         return value
 
 
+class AppointmentReschedule(BaseModel):
+    starts_at: datetime
+
+    @field_validator("starts_at")
+    @classmethod
+    def validate_start(cls, value: datetime) -> datetime:
+        if value.tzinfo is None or value.utcoffset() is None:
+            raise ValueError("starts_at debe incluir zona horaria")
+        if value.minute not in {0, 30} or value.second != 0 or value.microsecond != 0:
+            raise ValueError("starts_at debe comenzar en un intervalo de 30 minutos")
+        return value
+
+
 class AppointmentPatientSummary(BaseModel):
     id: int
     full_name: str

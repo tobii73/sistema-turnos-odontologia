@@ -43,6 +43,18 @@ Durante el desarrollo, CORS permite solicitudes desde Vite en
 permite reemplazar esa lista mediante un arreglo JSON cuando cambie el dominio
 del frontend.
 
+## Odontólogo para desarrollo
+
+Para crear o restaurar el odontólogo persistente usado en pruebas manuales,
+ejecutar desde `backend`:
+
+```powershell
+.\.venv\Scripts\python.exe -m app.scripts.seed_test_dentist
+```
+
+El script es idempotente e incorpora disponibilidad de lunes a viernes de
+09:00 a 17:00. Las credenciales se muestran al finalizar su ejecución.
+
 ## Pruebas automatizadas
 
 1. Instalar las dependencias de desarrollo con

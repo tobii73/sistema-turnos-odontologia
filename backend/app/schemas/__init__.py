@@ -1,6 +1,7 @@
 from app.schemas.appointment import (
     AppointmentCreate,
     AppointmentResponse,
+    AppointmentReschedule,
     DentistNoteUpdate,
 )
 from app.schemas.auth import RefreshTokenRequest, TokenResponse
@@ -21,6 +22,7 @@ __all__ = [
     "AvailableSlotResponse",
     "AppointmentCreate",
     "AppointmentResponse",
+    "AppointmentReschedule",
     "DentistAvailabilityCreate",
     "DentistAvailabilityResponse",
     "DentistNoteUpdate",
